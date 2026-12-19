@@ -153,6 +153,7 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
   .employer-card-head { flex-direction: column; align-items: flex-start; height: auto; }
 }
 .employer-card strong { font-size: 1.03rem; line-height: 1.26; color: var(--et-navy); }
+.employer-card[data-bs-target="#m17"] strong { font-size: min(1.03rem, 6.1cqi); }
 .employer-desc { color: var(--et-body); font-size: .92rem; line-height: 1.48; }
 .employer-more { margin-top: auto; padding-top: 4px; font-size: .89rem; font-weight: 650; color: var(--et-blue); }
 
@@ -369,8 +370,9 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
   .stage1 #case-controls { background: var(--edge) left/3px 100% no-repeat,linear-gradient(110deg,#f2f7ff,#eaf3ff) !important; }
   .stage1 #case-controls :is(input,select) { border-radius: 10px; border-color: #b9cfea; min-height: 44px; }
   .stage1 .reading { text-align: justify; text-align-last: left; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+  .stage1 .direction-card .reading { text-align: left; }
   .stage1 .reading.ragged { text-align: left; hyphens: none; }
-  .stage1 .employer-desc { text-align: left; hyphens: none; }
+  .stage1 .employer-desc { text-align: left; hyphens: none; max-width: 16.75rem; font-size: clamp(.86rem, 5.85cqi, .92rem); }
   .stage1 .rail-controls button { min-height: 40px; }
   .stage1 .portfolio-index { padding: 0 !important; margin-bottom: 2rem !important; overflow: hidden; }
   .stage1 .portfolio-index.collapsible h2 {  margin: 0  !important;  font-size: 1rem;  ; }
