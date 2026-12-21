@@ -16,7 +16,7 @@
   --bs-link-color-rgb: 27, 94, 194;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--profile-header) + 16px); }
 body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
 .stage1 .text-secondary, .stage1 .text-muted { color: var(--et-muted) !important; }
 .stage1 .text-navy { color: var(--et-navy) !important; }
@@ -83,7 +83,7 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
 
 /* Sections */
 .section-eyebrow, .eyebrow { font-size: .82rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 750; color: var(--et-blue); margin-bottom: .4rem; }
-.stage-section { padding: clamp(2.5rem, 4vw, 3.6rem) 0; scroll-margin-top: 80px; }
+.stage-section { padding: clamp(2.5rem, 4vw, 3.6rem) 0; scroll-margin-top: 0; }
 .stage-tint { background: var(--et-surface); border-top: 1px solid var(--et-border); border-bottom: 1px solid var(--et-border); }
 .stage-section h2, .stage1 main h1:not(#intro-title), .stage1 .page-title { color: var(--et-navy); font-weight: 700; letter-spacing: -.024em; }
 .stage1 .page-title { font-size: clamp(1.75rem, 2.5vw, 2.25rem); margin-bottom: .75rem; font-weight: 750; }
@@ -151,7 +151,7 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
 .employer-card { container-type: inline-size; min-height: 204px; height: 100%; align-items: stretch; gap: 10px; padding: 18px; text-align: left; }
 .employer-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 46px; padding-bottom: 10px; border-bottom: 1px solid #ebf0f6; }
 .employer-card-logo { min-width: 0; display: inline-flex; align-items: center; justify-content: flex-start; height: 40px; max-width: 142px; }
-.employer-card-logo img { display: block; object-fit: contain; max-width: 100%; max-height: 36px; width: auto; height: auto; object-fit: contain; }
+.employer-card-logo img { display: block; max-width: 100%; max-height: 36px; width: auto; height: auto; object-fit: contain; }
 .employer-card-logo img[src$=".svg"] { min-width: 28px; height: 28px; }
 .employer-card-logo.logo-sq img { max-width: 40px; max-height: 38px; }
 .employer-card-logo.logo-badge img { max-width: 40px; max-height: 40px; border-radius: 8px; }
@@ -207,8 +207,8 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
 
 .portfolio-index ol { columns: 2; column-gap: 32px; }
 .portfolio-index li { break-inside: avoid; margin-bottom: 6px; font-size: .95rem; }
-.stage-case { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 2.25fr); gap: 28px; scroll-margin-top: 80px; }
-.case-summary-sticky { position: sticky; top: 86px; align-self: start; }
+.stage-case { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 2.25fr); gap: 28px; scroll-margin-top: 0; }
+.case-summary-sticky { position: sticky; top: calc(var(--profile-header) + 16px); align-self: start; }
 .case-content h3 { font-size: 1.06rem; margin: 1.15rem 0 .4rem; color: var(--et-navy); font-weight: 700; }
 .case-content h3:first-child { margin-top: 0; }
 .case-proof { background: var(--et-surface); border-left: 4px solid var(--et-blue); border-radius: 0 .65rem .65rem 0; padding: 14px 18px; margin: 14px 0; }
@@ -237,7 +237,7 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
 .cv-zoom button:disabled { opacity: .45; }
 .cv-zoom output { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
 .cv-sheet { overflow-x: auto; }
-.pdf-page { scroll-margin-top: 144px; }
+.pdf-page { scroll-margin-top: 60px; }
 .pdf-page img { display: block; width: var(--scale, 100%); max-width: none; margin-inline: auto; }
 @media print { .pdf-page img { width: 100%; } }
 .pdf-page { margin-bottom: 24px; }
@@ -407,7 +407,7 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
   .stage1-home :is(.employer-desc, .modal-body p, .career-summary-box li) { hyphens: manual; }
   .stage1 .rail-controls button { min-height: 40px; }
   .stage1 .portfolio-index { padding: 0 !important; margin-bottom: 2rem !important; overflow: hidden; }
-  .stage1 .portfolio-index.collapsible h2 {  margin: 0  !important;  font-size: 1rem;  ; }
+  .stage1 .portfolio-index.collapsible h2 {  margin: 0  !important;  font-size: 1rem; }
   .stage1 .portfolio-index button {
     display: flex;
     align-items: center;
@@ -464,7 +464,7 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
   body.stage1-cv footer { background: white; }
   @media(max-width:700px) {
     .stage1 .cv-zoom .pdf-pagination { width: 100%; justify-content: center; }
-    .stage1 .pdf-page { scroll-margin-top: 125px; }
+    .stage1 .pdf-page { scroll-margin-top: 41px; }
     .stage1 .cv-toolbar { padding: 10px; }
     .stage1 .cv-toolbar a { width: 100%; min-height: 42px; padding: 7px 4px; font-size: .86rem; }
     .stage1 .cv-zoom .pdf-pagination span { display: none; }
@@ -610,10 +610,8 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
   @media (max-height: 759px) {
     .stage1-home .direction-card { padding-block: .875rem !important; }
   }
-  html:has(body.stage1-home) {
-    scroll-padding-top: var(--profile-header);
-  }
-  .stage1-home .stage-section { scroll-margin-top: 0; }
+}
+@media screen and (min-width: 1200px) {
   .stage1-home #directions .row:first-child > .col-lg-6:first-child { width: 40%; }
   .stage1-home #directions .row:first-child > .col-lg-6:last-child { width: 60%; }
   .stage1-home #directions .row.mb-4 { margin-bottom: clamp(12px, 8vh - 49px, 24px) !important; }
