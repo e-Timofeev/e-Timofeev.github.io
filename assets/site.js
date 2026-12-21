@@ -415,23 +415,59 @@ if (toc) {
 const prose = [...document.querySelectorAll('.reading')];
 if (prose.length) {
   const range = document.createRange();
-  function hasWideSpace(block) {
-    const limit = parseFloat(getComputedStyle(block).fontSize) * 1.25;
+  function widestSpace(block) {
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    let widest = 0;
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      for (const match of node.data.matchAll(/ /g)) {
+      for (const match of node.data.matchAll(/[ \u00a0]/g)) {
         range.setStart(node, match.index);
         range.setEnd(node, match.index + 1);
-        if (range.getBoundingClientRect().width > limit) return true;
+        widest = Math.max(widest, range.getBoundingClientRect().width);
       }
     }
-    return false;
+    return widest / parseFloat(getComputedStyle(block).fontSize);
   }
 
+  // Let the browser choose every line break. Try small tracking adjustments
+  // only for loose paragraphs, retaining the best result across all lines.
+  function score(block) {
+    let penalty = widestSpace(block);
+    const node = block.firstChild;
+    if (node?.nodeType === Node.TEXT_NODE && !node.nextSibling) {
+      const pair = node.data.match(/\S+\s+\S+$/u);
+      if (pair) {
+        range.setStart(node, pair.index + pair[0].search(/\s/) - 1);
+        range.setEnd(node, node.length);
+        const rects = range.getClientRects();
+        if (rects.length && rects[0].top !== rects[rects.length - 1].top) penalty += 1.25;
+      }
+    }
+    return penalty;
+  }
+
+  const cards = prose.filter(p => p.closest('.direction-card, #approach, #hero'));
+  const other = prose.filter(p => !cards.includes(p));
+
   function measureProse() {
-    const visible = prose.filter(block => block.offsetWidth);
+    const visible = other.filter(block => block.offsetWidth);
     visible.forEach(block => block.classList.remove('ragged'));
-    visible.filter(hasWideSpace).forEach(block => block.classList.add('ragged'));
+    cards.forEach(p => p.style.removeProperty('--line-tracking'));
+    const trials = cards.map(p => ({p, best: score(p), spacing: ''})).filter(t => t.best > 1);
+    visible.filter(p => widestSpace(p) > 1.25).forEach(p => p.classList.add('ragged'));
+    for (const spacing of ['-.005em', '-.01em', '.005em', '-.015em', '.01em', '-.02em', '.015em', '.02em',
+                           '-.0125em', '-.0175em']) {
+      const active = trials.filter(t => t.best > 1);
+      if (!active.length) break;
+      active.forEach(t => t.p.style.setProperty('--line-tracking', spacing));
+      for (const t of active) {
+        const value = score(t.p);
+        if (value < t.best) {
+          t.best = value;
+          t.spacing = spacing;
+        }
+      }
+    }
+    trials.forEach(t => t.p.style.setProperty('--line-tracking', t.spacing));
   }
 
   let pending;
