@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-18",
+  "version": "601cfb4f63c6",
+  "files": {
+    "cv.pdf": {
+      "pages": 2,
+      "sha256": "f55fb8f8e373b6beafd2a6a9c4fbab83373a4e07044473cc9c4f6db24ec6cb6d"
+    },
+    "cv-portfolio.pdf": {
+      "pages": 4,
+      "sha256": "2bce603254f58481c5228eea2278f766a2c22bf516cddaada7f85b35c45b3790"
+    }
+  }
+}

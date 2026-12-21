@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="336" viewBox="0 0 1200 336" role="img" aria-labelledby="name">
+<title id="name">Евгений Тимофеев | Руководитель IT-проектов и программ</title>
+<defs>
+<linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#0e2440"/><stop offset="1" stop-color="#1b5ec2"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#fff" opacity=".22"/></pattern>
+</defs>
+<rect width="1200" height="336" rx="20" fill="url(#bg)"/>
+<path fill="url(#grid)" d="M922 336 1200 58V336Z"/>
+<g fill="none" stroke="#abd9ff" opacity=".25"><circle cx="1200" cy="336" r="205"/><circle cx="1200" cy="336" r="240"/></g>
+<rect x="50" y="52" width="112" height="112" rx="26" fill="#fff"/>
+<path d="M104 84H74V132H104M74 108H98M111 84H144M127 84V136" stroke="#164e9d" stroke-width="9" fill="none"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="white">
+<text x="202" y="96" font-size="60" font-weight="700">Евгений Тимофеев</text>
+<text x="204" y="153" font-size="41" font-weight="600">Руководитель IT-проектов и программ</text>
+<text x="204" y="207" font-size="28" fill="#deedff">Lead / Head · Principal в Program и Delivery · PMO и прикладной AI</text>
+<g fill="#e1efff" fill-opacity=".12" stroke="#92bff5"><rect x="204" y="247" width="154" height="48" rx="24"/><rect x="374" y="247" width="166" height="48" rx="24"/><rect x="556" y="247" width="196" height="48" rx="24"/></g>
+<g font-size="22" text-anchor="middle" font-weight="bold"><text x="281" y="279">Профиль</text><text x="457" y="279">15 кейсов</text><text x="654" y="279">ATS Резюме</text></g>
+</g></svg>
