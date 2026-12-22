@@ -40,7 +40,23 @@ if (rail) {
     if (event.key === 'Tab') keyboard = true;
   }, true);
   document.addEventListener('pointerdown', () => { keyboard = false; }, true);
-  document.addEventListener('hidden.bs.modal', () => { manualHoldUntil = 0; });
+  // Keep the visitor's place when Bootstrap restores focus after a rail dialog.
+  let railDialogPosition = null;
+  document.addEventListener('show.bs.modal', (event) => {
+    if (event.relatedTarget?.closest('#customer-rail')) {
+      railDialogPosition = { modal: event.target, x: scrollX, y: scrollY, width: innerWidth, height: innerHeight };
+    }
+  });
+  document.addEventListener('hidden.bs.modal', (event) => {
+    manualHoldUntil = 0;
+    if (railDialogPosition?.modal !== event.target) return;
+    const position = railDialogPosition;
+    railDialogPosition = null;
+    if (position.width === innerWidth && position.height === innerHeight &&
+        (Math.abs(scrollY - position.y) > 1 || Math.abs(scrollX - position.x) > 1)) {
+      window.scrollTo({left: position.x, top: position.y, behavior: 'instant'});
+    }
+  });
   rail.addEventListener('pointerleave', () => { manualHoldUntil = 0; });
   rail.addEventListener('touchmove', () => { manualHoldUntil = performance.now() + 1500; }, { passive: true });
   rail.addEventListener('wheel', (event) => { if (event.deltaX) manualHoldUntil = performance.now() + 5000; }, { passive: true });
