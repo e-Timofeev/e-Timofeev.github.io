@@ -48,7 +48,8 @@ if (rail) {
   function tick(now) {
     const dt = lastFrame === undefined ? 0 : Math.min(now - lastFrame, 50);
     lastFrame = now;
-    const modalOpen = Boolean(document.querySelector('.modal.show'));
+    // Bootstrap keeps this class through the backdrop's closing transition.
+    const modalOpen = document.body.classList.contains('modal-open');
     const blocked = !onScreen || now < manualHoldUntil || (rail.matches(':hover') && matchMedia('(any-hover: hover)').matches) || (keyboard && rail.matches(':focus-within')) || document.hidden || modalOpen;
 
     if (!blocked && rail.offsetWidth > 0 && originals.length && clones.length) {
