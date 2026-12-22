@@ -1,5 +1,18 @@
 'use strict';
 
+// Sticky offsets follow actual rendered sizes, including a wrapped mobile menu.
+const header = document.querySelector('header');
+const rootStyle = document.documentElement.style;
+function observeStickyHeight(element, property) {
+  if (!element) return;
+  const measure = () => {
+    rootStyle.setProperty(property, element.getBoundingClientRect().height + 'px');
+  };
+  measure();
+  new ResizeObserver(measure).observe(element);
+}
+observeStickyHeight(header, '--profile-header');
+
 const rail = document.querySelector('#customer-rail');
 
 if (rail) {
@@ -52,10 +65,15 @@ if (rail) {
     if (railDialogPosition?.modal !== event.target) return;
     const position = railDialogPosition;
     railDialogPosition = null;
-    if (position.width === innerWidth && position.height === innerHeight &&
-        (Math.abs(scrollY - position.y) > 1 || Math.abs(scrollX - position.x) > 1)) {
-      window.scrollTo({left: position.x, top: position.y, behavior: 'instant'});
-    }
+    const restore = () => {
+      if (!railDialogPosition && position.width === innerWidth && position.height === innerHeight &&
+          (scrollY !== position.y || scrollX !== position.x)) {
+        window.scrollTo({left: position.x, top: position.y, behavior: 'instant'});
+      }
+    };
+    restore();
+    // Closing a modal can still trigger focus scrolling or layout adjustment on the next frame.
+    requestAnimationFrame(restore);
   });
   rail.addEventListener('pointerleave', () => { manualHoldUntil = 0; });
   rail.addEventListener('touchmove', () => { manualHoldUntil = performance.now() + 1500; }, { passive: true });
@@ -390,6 +408,7 @@ if (zoom) {
   const pages = zoom.closest('.pdf-pages');
   let scale = 100;
   zoom.hidden = false;
+  observeStickyHeight(zoom, '--cv-toolbar');
   zoom.addEventListener('click', (event) => {
     const action = event.target.dataset.zoom;
     if (!action) return;
@@ -425,77 +444,4 @@ if (toc) {
   toggle.addEventListener('click', () => {
     toggle.setAttribute('aria-expanded', String(toc.classList.toggle('expanded')));
   });
-}
-
-// Justification can leave oversized gaps on narrow screens. Batch geometry
-// reads separately from style writes and only inspect visible paragraphs.
-const prose = [...document.querySelectorAll('.reading')];
-if (prose.length) {
-  const range = document.createRange();
-  function widestSpace(block) {
-    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-    let widest = 0;
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      for (const match of node.data.matchAll(/[ \u00a0]/g)) {
-        range.setStart(node, match.index);
-        range.setEnd(node, match.index + 1);
-        widest = Math.max(widest, range.getBoundingClientRect().width);
-      }
-    }
-    return widest / parseFloat(getComputedStyle(block).fontSize);
-  }
-
-  // Let the browser choose every line break. Try small tracking adjustments
-  // only for loose paragraphs, retaining the best result across all lines.
-  function score(block) {
-    let penalty = widestSpace(block);
-    const node = block.firstChild;
-    if (node?.nodeType === Node.TEXT_NODE && !node.nextSibling) {
-      const pair = node.data.match(/\S+\s+\S+$/u);
-      if (pair) {
-        range.setStart(node, pair.index + pair[0].search(/\s/) - 1);
-        range.setEnd(node, node.length);
-        const rects = range.getClientRects();
-        if (rects.length && rects[0].top !== rects[rects.length - 1].top) penalty += 1.25;
-      }
-    }
-    return penalty;
-  }
-
-  const cards = prose.filter(p => p.closest('.direction-card, #approach, #hero'));
-  const other = prose.filter(p => !cards.includes(p));
-
-  function measureProse() {
-    const visible = other.filter(block => block.offsetWidth);
-    visible.forEach(block => block.classList.remove('ragged'));
-    cards.forEach(p => p.style.removeProperty('--line-tracking'));
-    const trials = cards.map(p => ({p, best: score(p), spacing: ''})).filter(t => t.best > 1);
-    visible.filter(p => widestSpace(p) > 1.25).forEach(p => p.classList.add('ragged'));
-    for (const spacing of ['-.005em', '-.01em', '.005em', '-.015em', '.01em', '-.02em', '.015em', '.02em',
-                           '-.0125em', '-.0175em']) {
-      const active = trials.filter(t => t.best > 1);
-      if (!active.length) break;
-      active.forEach(t => t.p.style.setProperty('--line-tracking', spacing));
-      for (const t of active) {
-        const value = score(t.p);
-        if (value < t.best) {
-          t.best = value;
-          t.spacing = spacing;
-        }
-      }
-    }
-    trials.forEach(t => t.p.style.setProperty('--line-tracking', t.spacing));
-  }
-
-  let pending;
-  function scheduleMeasure() {
-    clearTimeout(pending);
-    pending = setTimeout(measureProse, 120);
-  }
-  document.fonts.ready.then(measureProse);
-  window.addEventListener('resize', scheduleMeasure);
-  if (caseControls) {
-    caseControls.addEventListener('input', scheduleMeasure);
-    document.querySelectorAll('[data-reset-filters]').forEach(btn => btn.addEventListener('click', scheduleMeasure));
-  }
 }

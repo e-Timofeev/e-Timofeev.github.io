@@ -1,95 +1,94 @@
-[![Евгений Тимофеев | Руководитель IT-проектов и программ](assets/readme-banner.svg)](https://e-timofeev.github.io/)
+<p align="center">
+  <img src="assets/readme-banner.svg" alt="Евгений Тимофеев - Профиль, 15 кейсов и резюме" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://e-timofeev.github.io/"><img src="https://img.shields.io/badge/Site-Profile-0b57d0?style=flat-square" alt="Профиль"></a>
+  <a href="https://e-timofeev.github.io/portfolio/"><img src="https://img.shields.io/badge/Portfolio-15%20cases-198754?style=flat-square" alt="15 кейсов"></a>
+  <a href="https://e-timofeev.github.io/cv/"><img src="https://img.shields.io/badge/CV-PDF%202%2F4%20p.-6f42c1?style=flat-square" alt="Резюме и PDF"></a>
+  <a href="https://getbootstrap.com/"><img src="https://img.shields.io/badge/Bootstrap-5.3.6-7952b3?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap 5.3.6"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3.12"></a>
+  <a href="https://playwright.dev/python/"><img src="https://img.shields.io/badge/QA-Playwright-2ead33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright"></a>
+  <a href="https://pymupdf.readthedocs.io/"><img src="https://img.shields.io/badge/PDF-PyMuPDF-d9534f?style=flat-square" alt="PyMuPDF"></a>
+  <a href="https://github.com/features/actions"><img src="https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088ff?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-495057?style=flat-square" alt="MIT (каркас)"></a>
+</p>
+
+<p align="center">
+  <a href="#архитектура-сборки">Архитектура</a> ·
+  <a href="#контроль-качества-и-языковой-qa">Проверки и QA</a> ·
+  <a href="#структура-выпуска">Структура</a> ·
+  <a href="#открытые-проекты">Открытые проекты</a> ·
+  <a href="#благодарности">Благодарности</a> ·
+  <a href="#лицензия">Лицензия</a> ·
+  <a href="#контакты">Контакты</a>
+</p>
 
 > [!TIP]
-> [![Профиль](https://img.shields.io/badge/Профиль-0e2440?style=for-the-badge)](https://e-timofeev.github.io/) [![15 кейсов](https://img.shields.io/badge/15_кейсов-1b5ec2?style=for-the-badge)](https://e-timofeev.github.io/portfolio/) [![Резюме и PDF](https://img.shields.io/badge/Резюме_и_PDF-334155?style=for-the-badge)](https://e-timofeev.github.io/cv/)
->
-> [Краткое резюме](https://e-timofeev.github.io/cv.pdf) · [Резюме с портфолио](https://e-timofeev.github.io/cv-portfolio.pdf)
+> Быстрый вход: [Профиль](https://e-timofeev.github.io/) · [15 кейсов](https://e-timofeev.github.io/portfolio/) · [Просмотр резюме](https://e-timofeev.github.io/cv/) · [Короткое PDF (2 стр.)](https://e-timofeev.github.io/cv.pdf) · [Полное PDF (4 стр.)](https://e-timofeev.github.io/cv-portfolio.pdf)
 
-Профессиональный сайт Евгения Тимофеева для знакомства с опытом Lead / Head в управлении IT-программами, поставкой и проектным офисом. Профиль показывает зоны ответственности, карьерный трек и контекст работы с компаниями. В портфолио есть 15 кейсов с поиском и фильтром по ролям. В разделе резюме доступны постраничный просмотр с масштабированием и оригиналы PDF на 2 и 4 страницы.
+Персональный сайт, 15 управленческих кейсов и резюме Евгения Тимофеева (**Lead / Head** в Project, Program, TPM, Delivery и PMO). Этот репозиторий служит только публичной витриной: исходные тексты, факты, PDF и CI/CD-пайплайн живут в двух закрытых репозиториях, сюда попадает проверенный статический снимок.
 
-## Архитектура и сборка
+## Архитектура сборки
 
-GitHub Pages отдает статические HTML, CSS, JavaScript и файлы документов. Bootstrap отвечает за сетку и компоненты интерфейса. Поиск по кейсам и просмотр резюме работают в браузере.
+Подход **Repo-as-Backend**: база знаний, контракты и две редакции PDF хранятся в закрытом карьерном репозитории, шаблоны, генератор, языковой QA и Playwright-проверки находятся в закрытом `website-source`. После прохождения всех проверок GitHub Actions публикует готовый выпуск сюда через `rsync --delete`.
 
-Фактология и принятые PDF хранятся в закрытом карьерном репозитории. Закрытый репозиторий сайта хранит редакции страниц, шаблоны, генератор и тесты. При сборке GitHub Actions берет оба PDF из одной ревизии, Python формирует статический пакет, а PyMuPDF преобразует страницы полного резюме в PNG для просмотра.
-
-В закрытом контуре команду `python build.py <каталог PDF>` запускают с двумя принятыми документами. Она записывает выпуск в `dist/`. Команда `python qa.py` проверяет собранный пакет в Chromium.
-
-~~~mermaid
-flowchart LR
-    A["Карьерный репозиторий: факты и два PDF"] --> B["Репозиторий сайта: тексты, генератор и QA"]
-    B --> C["Профиль, кейсы и просмотр CV"]
-    B --> D["PDF в PNG"]
-    C --> E["Проверки"]
-    D --> E
-    E --> F["Статический выпуск"]
-    F --> G["GitHub Pages"]
-    classDef source fill:#0e2440,stroke:#779bc6,color:#ffffff
-    classDef build fill:#1b5ec2,stroke:#94c2ff,color:#ffffff
-    classDef release fill:#e0f2fe,stroke:#3983bf,color:#0e2440
-    classDef live fill:#d1fae5,stroke:#059669,color:#064e3b
-    class A source
-    class B,C,D,E build
-    class F release
-    class G live
-~~~
+```mermaid
+flowchart TB
+    subgraph SRC["Закрытые репозитории"]
+        A["Карьерный репозиторий<br/>факты и PDF 2 / 4 стр."] --> B["website-source<br/>тексты, шаблоны, сборка"]
+    end
+    subgraph QA["Проверки перед выпуском"]
+        C["Language QA (3 слоя)<br/>H10/NDA · Humanizer RU · aiw-ru"] --> D["PyMuPDF + integrity<br/>PNG, SHA-256, ссылки, SVG"]
+        D --> E["Playwright (Chromium)<br/>адаптивность, поиск, модалки, CV"]
+    end
+    B --> C
+    E --> F["e-Timofeev.github.io<br/>GitHub Pages"]
+```
 
 > [!IMPORTANT]
 > Этот репозиторий содержит готовый статический выпуск. Его можно открыть через любой локальный HTTP-сервер, например командой `python -m http.server 8000` из корня. Генератор, редактируемые источники, рабочие материалы и отчеты проверок доступны в закрытом контуре.
 
-## Автоматизация и контроль качества
+## Контроль качества и языковой QA
 
-GitHub Actions запускает сборку из основной ветки и принимает сигнал об обновлении PDF. В закрытом репозитории есть отдельный сценарий проверки кандидата без публикации. Автор подтверждает содержание и допустимость раскрытия материалов перед выпуском.
+Перед каждой публикацией релиз проходит два прогона проверок (до сборки на исходниках и после сборки на готовом HTML):
 
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-0e2440?style=for-the-badge)
-![Bootstrap 5.3.6](https://img.shields.io/badge/Bootstrap_5.3.6-1b5ec2?style=for-the-badge)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-0e2440?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-334155?style=for-the-badge)
-![Playwright](https://img.shields.io/badge/Playwright-334155?style=for-the-badge)
-![PyMuPDF](https://img.shields.io/badge/PyMuPDF-334155?style=for-the-badge)
+- **Слой 1 (объективные инварианты):** правила типографики `H10`, запрет скрытых символов (`\u200b`, `\u00a0` и мягких переносов `\u00ad` в исходниках), проверка NDA-фрагментов, стоп-слов, утечек токенов и устаревших ключей в `data-index`.
+- **Слой 2 (очистка AI-артефактов и стиля):** детерминированные правила и подходы из [humanizer-ru](https://github.com/Vladimir-Human/humanizer-ru) (детект цитат и хвостов вставки) и [avoid-ai-writing-russian](https://github.com/ormeilu/avoid-ai-writing-russian) (`aiw-ru`, проверка канцелярита и шаблонных оборотов без штрафов за технические термины).
+- **Слой 3 (фактология и редактура):** проверка границ формулировок и сравнение потерь чисел/оговорок при правках (`compare`). Ошибки `ERROR` останавливают сборку, предупреждения `WARN` сохраняются в приватный отчет и разбираются вручную.
+- **Браузерная и файловая приемка:** PyMuPDF режет PDF в PNG с проверкой числа страниц и SHA-256, а Playwright проверяет адаптивную верстку, поиск по кейсам, открытие модалок, восстановление ленты и скачивание резюме.
 
-<details><summary><strong>Проверки перед публикацией</strong></summary>
+## Структура выпуска
 
-- Сборщик проверяет точное число страниц PDF (2 и 4) и записывает SHA-256.
-- Проверки текста охватывают утвержденные фрагменты, ограничения NDA, типографику, известные форматы токенов и закрытых ключей.
-- Локальные правила проверяют исходный текст и текст трех собранных страниц. Ошибки объективных правил останавливают сборку. Редакторские предупреждения разбирает автор.
-- Сборщик проверяет внутренние ссылки, якоря, типы ресурсов, содержимое SVG и целостность PNG.
-- Playwright в Chromium проверяет 31 диалог, поиск и фильтры, переходы к каждому кейсу, просмотр и скачивание PDF, копирование почты.
-- Для профиля браузерная матрица включает десктопные, планшетные и мобильные окна, масштаб 125% и переход между ширинами. Проверка измеряет отступы, видимость групп, прокрутку и типографику.
-- Ошибка останавливает публикацию. Если файлы совпадают с текущей версией, новый коммит не создается.
-
-</details>
-
-<details><summary><strong>Файлы выпуска</strong></summary>
-
-~~~text
-index.html          Профиль и контакты
-portfolio/          Каталог из 15 кейсов с поиском
-cv/                 Просмотр резюме и страницы PNG
-cv.pdf              Краткое резюме
-cv-portfolio.pdf    Резюме с портфолио
-assets/             Баннер README, стили, Vanilla JS, шрифты и изображения
-release.json        Дата сборки, ревизия сайта, версия PDF, страницы и SHA-256
-robots.txt          Правила для поисковых роботов
-.nojekyll           Публикация без обработки Jekyll
-.gitignore          Исключения для локальных файлов
-README.md           Описание проекта
-SECURITY.md         Порядок сообщения об ошибках
-LICENSE             Условия использования кода
-~~~
-
-</details>
-
-<details><summary><strong>Лицензия и права на материалы</strong></summary>
-
-[MIT](LICENSE) распространяется на авторский каркас HTML, CSS и JavaScript. Все права на персональные тексты, кейсы, резюме, изображения и фирменное оформление сохраняются за правообладателями. Сторонние библиотеки, шрифты и товарные знаки подчиняются условиям их владельцев.
-
-</details>
+| Путь | Назначение |
+| --- | --- |
+| `index.html` | Профессиональный профиль, направления, карьерный трек, модалки компаний и заказчиков |
+| `portfolio/index.html` | 15 управленческих и продуктовых кейсов с поиском и фильтрацией |
+| `cv/index.html` | Просмотрщик PDF-версий с постраничным предпросмотром |
+| `cv.pdf` / `cv-portfolio.pdf` | Короткое резюме (2 стр.) и полное резюме с портфолио (4 стр.) |
+| `assets/` | Стили, скрипты, логотипы и баннер README |
+| `release.json` | Манифест опубликованного снимка и контрольные хеши |
+| `SECURITY.md` | Порядок сообщения о проблемах безопасности |
 
 ## Открытые проекты
 
-**forecast_ots** — исследовательский прототип на C# для прогноза рекламного охвата (OTS) методом экспоненциального сглаживания (ETS). [Репозиторий проекта](https://github.com/e-Timofeev/forecast_ots)
+- [e-Timofeev/forecast_ots](https://github.com/e-Timofeev/forecast_ots) - архив R&D-прототипа на C# / .NET для прогноза рекламного охвата (OTS) по данным датчиков наружной рекламы (кейс 12 портфолио).
+
+## Благодарности
+
+В приватном контуре контроля качества текста используются открытые правила и подходы под лицензией MIT:
+
+- [Vladimir-Human/humanizer-ru](https://github.com/Vladimir-Human/humanizer-ru) - чистка технических артефактов вставки и подходы к сверке фактов.
+- [ormeilu/avoid-ai-writing-russian](https://github.com/ormeilu/avoid-ai-writing-russian) - правила поиска шаблонных оборотов и стилистический анализатор `aiw-ru`.
+
+## Лицензия
+
+- HTML/CSS/JS-каркас распространяется по лицензии [MIT](LICENSE).
+- Личные тексты, кейсы, резюме, изображения и элементы брендинга защищены автором (см. [LICENSE](LICENSE)).
 
 ## Контакты
 
-[Сайт](https://e-timofeev.github.io/) · [Telegram](https://t.me/timofeev_e_a) · [LinkedIn](https://www.linkedin.com/in/e-timofeev/) · [Email](mailto:timofeev.e390@gmail.com)
+- Сайт: [e-timofeev.github.io](https://e-timofeev.github.io/)
+- Telegram: [@timofeev_e_a](https://t.me/timofeev_e_a)
+- LinkedIn: [linkedin.com/in/e-timofeev](https://www.linkedin.com/in/e-timofeev/)
+- Email: [timofeev.e390@gmail.com](mailto:timofeev.e390@gmail.com)
