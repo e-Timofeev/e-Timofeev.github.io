@@ -1,15 +1,15 @@
 {
   "date": "2026-12-23",
-  "version": "601cfb4f63c6",
+  "version": "4e6ac38e96d5",
   "source_rev": "184cc9e74759db86acf28c33744f2b86a9e0037c",
   "files": {
     "cv.pdf": {
       "pages": 2,
-      "sha256": "f55fb8f8e373b6beafd2a6a9c4fbab83373a4e07044473cc9c4f6db24ec6cb6d"
+      "sha256": "2174b5eb778c8bc684b41e5d6d7720d72acce31de9788ad755a9af1292edfd7c"
     },
     "cv-portfolio.pdf": {
       "pages": 4,
-      "sha256": "2bce603254f58481c5228eea2278f766a2c22bf516cddaada7f85b35c45b3790"
+      "sha256": "ffa7f0dc8b57f114e525b37c63c7148f07bef5d026a422291d2b8e7c6e53e892"
     }
   }
 }
