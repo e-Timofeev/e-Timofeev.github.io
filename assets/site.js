@@ -72,8 +72,12 @@ if (rail) {
       }
     };
     restore();
-    // Closing a modal can still trigger focus scrolling or layout adjustment on the next frame.
     requestAnimationFrame(restore);
+    const onFocusRestore = () => {
+      requestAnimationFrame(restore);
+    };
+    rail.addEventListener('focusin', onFocusRestore, { once: true });
+    setTimeout(() => rail.removeEventListener('focusin', onFocusRestore), 1000);
   });
   rail.addEventListener('pointerleave', () => { manualHoldUntil = 0; });
   rail.addEventListener('touchmove', () => { manualHoldUntil = performance.now() + 1500; }, { passive: true });

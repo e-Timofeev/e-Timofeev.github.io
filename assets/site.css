@@ -627,3 +627,11 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
 }
 .modal-site-links a { display: inline-flex; align-items: center; gap: .4rem; }
 .modal-site-links svg { flex: none; }
+html:has(body.stage1-home) {
+  scroll-padding-top: var(--profile-header);
+}
+
+#ecosystem {
+  scroll-margin-top: 20px;
+}
+
