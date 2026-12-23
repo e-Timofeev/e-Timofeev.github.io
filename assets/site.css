@@ -39,7 +39,7 @@ body.stage1 { color: var(--et-body); background: #fff; overflow-x: clip; }
 /* Unified Navbar */
 :root { --profile-header: 4.25rem; --cv-toolbar: 0px; }
 :root:has(body.stage1-cv) { scroll-padding-top: calc(var(--profile-header) + var(--cv-toolbar) + 20px); }
-.stage1 .navbar { min-height: 4.25rem; background: rgba(255, 255, 255, .98); backdrop-filter: blur(8px); border-bottom: 1px solid var(--et-border); }
+.stage1 .navbar { min-height: 4.25rem; background: rgba(255, 255, 255, .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--et-border); }
 .stage1 .brand-logo { width: 42px; height: 34px; object-fit: contain; display: block; }
 .stage1 .brand-name { font-size: 1.05rem; font-weight: 700; color: var(--et-navy); letter-spacing: -.01em; }
 .stage1 .navbar .nav-link { font-size: .97rem; font-weight: 600; color: var(--et-muted); }
