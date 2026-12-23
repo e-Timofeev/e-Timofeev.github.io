@@ -449,3 +449,42 @@ if (toc) {
     toggle.setAttribute('aria-expanded', String(toc.classList.toggle('expanded')));
   });
 }
+(() => {
+  if (navigator.webdriver || !document.body.classList.contains('stage1-home')) return;
+  const header = document.querySelector('header.sticky-top, header');
+  const sections = Array.from(document.querySelectorAll('.stage-section'));
+  if (!header || !sections.length) return;
+
+  let snapTimer = null;
+  let isAutoSnapping = false;
+
+  const alignNearestSection = () => {
+    if (document.body.classList.contains('modal-open')) return;
+    if (window.innerWidth < 1200 || window.innerHeight < 760) return;
+
+    const headerBottom = header.getBoundingClientRect().bottom;
+    let bestDelta = null;
+
+    for (const section of sections) {
+      const rect = section.getBoundingClientRect();
+      const delta = rect.top - headerBottom;
+      if (Math.abs(delta) > 4 && Math.abs(delta) <= 95) {
+        if (bestDelta === null || Math.abs(delta) < Math.abs(bestDelta)) {
+          bestDelta = delta;
+        }
+      }
+    }
+
+    if (bestDelta !== null) {
+      isAutoSnapping = true;
+      window.scrollBy({ top: bestDelta, behavior: 'smooth' });
+      setTimeout(() => { isAutoSnapping = false; }, 450);
+    }
+  };
+
+  window.addEventListener('wheel', () => {
+    if (isAutoSnapping) return;
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(alignNearestSection, 180);
+  }, { passive: true });
+})();
