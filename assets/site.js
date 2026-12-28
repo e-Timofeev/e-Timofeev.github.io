@@ -296,7 +296,9 @@ if (caseControls) {
   const compact = (text) => clean(text).replace(/\s+/g, '');
 
   const index = [...document.querySelectorAll('.stage-case')].map((card) => {
-    const raw = `${card.textContent} ${card.dataset.index || ''}`;
+    const copy = card.cloneNode(true);
+    copy.querySelector('.case-nav')?.remove();
+    const raw = `${copy.textContent} ${card.dataset.index || ''}`;
     const spaced = normalizePhrases(clean(raw));
     const stemList = spaced.split(' ').filter(Boolean).map(ruStem);
     return {
@@ -367,18 +369,28 @@ if (caseControls) {
     updateResetButtons();
   }
 
+  function resetFilters() {
+    search.value = '';
+    role.value = '';
+    if (location.protocol !== 'file:') {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('role');
+      window.history.replaceState(null, '', url.href);
+    }
+    searchCases();
+  }
+
   resetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      search.value = '';
-      role.value = '';
-      if (location.protocol !== 'file:') {
-        const url = new URL(window.location.href);
-        url.searchParams.delete('role');
-        window.history.replaceState(null, '', url.href);
-      }
-      searchCases();
+      resetFilters();
       search.focus();
     });
+  });
+
+  document.querySelector('.case-list').addEventListener('click', (event) => {
+    const link = event.target.closest('.case-nav a[rel]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (document.getElementById(link.hash.slice(1)).hidden) resetFilters();
   });
 
   caseControls.hidden = false;
@@ -445,7 +457,21 @@ if (toc) {
   toggle.setAttribute('aria-expanded', 'false');
   title.replaceChildren(toggle);
   toc.classList.add('collapsible');
-  toggle.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', String(toc.classList.toggle('expanded')));
+  function setExpanded(expanded) {
+    toc.classList.toggle('expanded', expanded);
+    toggle.setAttribute('aria-expanded', String(expanded));
+  }
+  toggle.addEventListener('click', () => setExpanded(!toc.classList.contains('expanded')));
+  document.querySelector('.case-list').addEventListener('click', (event) => {
+    const link = event.target.closest('.case-nav a[href="#case-index"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setExpanded(true);
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    toggle.focus({preventScroll: true});
+    title.scrollIntoView({
+      block: 'start',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
   });
 }
